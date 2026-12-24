@@ -161,8 +161,9 @@ def format_inline(text):
     return text
 
 
+
 def markdown_to_html(markdown_text):
-    """Render supported Markdown into safe, styled HTML."""
+    """Render supported Markdown into safe, styled HTML, including tables."""
     rendered = []
     paragraph = []
     list_type = None
@@ -189,13 +190,102 @@ def markdown_to_html(markdown_text):
             )
             quote_lines.clear()
 
-    for original_line in markdown_text.splitlines():
-        line = original_line.strip()
+    def is_table_separator(line):
+        """Recognise Markdown table separator rows."""
+        cells = line.strip().strip("|").split("|")
+        if len(cells) < 2:
+            return False
+
+        return all(
+            re.fullmatch(r"\s*:?-{3,}:?\s*", cell) is not None
+            for cell in cells
+        )
+
+    def split_table_row(line):
+        """Split a Markdown table row into individual cells."""
+        return [
+            cell.strip()
+            for cell in line.strip().strip("|").split("|")
+        ]
+
+    lines = markdown_text.splitlines()
+    i = 0
+
+    while i < len(lines):
+        line = lines[i].strip()
 
         if not line:
             flush_paragraph()
             flush_list()
             flush_quote()
+            i += 1
+            continue
+
+        # Markdown tables: header row followed by separator row.
+        if (
+            "|" in line
+            and i + 1 < len(lines)
+            and is_table_separator(lines[i + 1].strip())
+        ):
+            flush_paragraph()
+            flush_list()
+            flush_quote()
+
+            headers = split_table_row(line)
+            i += 2
+
+            rows = []
+            while i < len(lines):
+                row_line = lines[i].strip()
+
+                if not row_line or "|" not in row_line:
+                    break
+
+                cells = split_table_row(row_line)
+                rows.append(cells)
+                i += 1
+
+            table_html = [
+                '<div class="table-wrap">',
+                '<table class="article-table">',
+                '<thead><tr>'
+            ]
+
+            for header in headers:
+                table_html.append(
+                    '<th scope="col">' +
+                    format_inline(header) +
+                    '</th>'
+                )
+
+            table_html.append('</tr></thead>')
+
+            if rows:
+                table_html.append('<tbody>')
+
+                for row in rows:
+                    table_html.append('<tr>')
+
+                    for column_index in range(len(headers)):
+                        cell = (
+                            row[column_index]
+                            if column_index < len(row)
+                            else ""
+                        )
+                        table_html.append(
+                            '<td>' + format_inline(cell) + '</td>'
+                        )
+
+                    table_html.append('</tr>')
+
+                table_html.append('</tbody>')
+
+            table_html.extend([
+                '</table>',
+                '</div>'
+            ])
+
+            rendered.append("".join(table_html))
             continue
 
         # Headings. IDs are added later from the visible heading text.
@@ -204,12 +294,16 @@ def markdown_to_html(markdown_text):
             flush_paragraph()
             flush_list()
             flush_quote()
+
             level = len(heading.group(1))
             title = heading.group(2).strip()
+
             rendered.append(
                 f'<h{level} data-toc-title="{escape_attr(title)}">'
                 f'{format_inline(title)}</h{level}>'
             )
+
+            i += 1
             continue
 
         # Blockquotes
@@ -217,6 +311,7 @@ def markdown_to_html(markdown_text):
             flush_paragraph()
             flush_list()
             quote_lines.append(line[1:].strip())
+            i += 1
             continue
         else:
             flush_quote()
@@ -226,6 +321,7 @@ def markdown_to_html(markdown_text):
             flush_paragraph()
             flush_list()
             rendered.append("<hr>")
+            i += 1
             continue
 
         # Unordered and ordered lists
@@ -234,21 +330,28 @@ def markdown_to_html(markdown_text):
 
         if bullet or ordered:
             flush_paragraph()
+
             desired = "ul" if bullet else "ol"
+
             if list_type != desired:
                 flush_list()
                 rendered.append(f"<{desired}>")
                 list_type = desired
+
             item = (bullet or ordered).group(1)
             rendered.append(f"<li>{format_inline(item)}</li>")
+
+            i += 1
             continue
 
         flush_list()
         paragraph.append(line)
+        i += 1
 
     flush_paragraph()
     flush_list()
     flush_quote()
+
     return "\n".join(rendered)
 
 
@@ -481,6 +584,50 @@ def make_page(article, body):
       border-radius: 24px;
       overflow: hidden;
       box-shadow: var(--shadow);
+      
+    /* Responsive Markdown table styling */
+    .article-body .table-wrap {{
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.8em 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      -webkit-overflow-scrolling: touch;
+    }}
+
+    .article-body .article-table {{
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      font-size: .92rem;
+      line-height: 1.6;
+    }}
+
+    .article-body .article-table th {{
+      background: #f0eeff;
+      color: var(--navy);
+      font-weight: 800;
+      text-align: left;
+      padding: 13px 15px;
+      border-bottom: 2px solid var(--line);
+    }}
+
+    .article-body .article-table td {{
+      padding: 13px 15px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }}
+
+    .article-body .article-table tbody tr:nth-child(even) {{
+      background: #fafaff;
+    }}
+
+    .article-body .article-table tbody tr:last-child td {{
+      border-bottom: 0;
+    }}
+
     }}
     .article-top {{ max-width: 900px; margin: auto; padding: 48px 58px 30px; }}
     .eyebrow {{

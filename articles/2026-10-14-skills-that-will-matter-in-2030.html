@@ -86,6 +86,50 @@
       border-radius: 24px;
       overflow: hidden;
       box-shadow: var(--shadow);
+      
+    /* Responsive Markdown table styling */
+    .article-body .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.8em 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .article-body .article-table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+
+    .article-body .article-table th {
+      background: #f0eeff;
+      color: var(--navy);
+      font-weight: 800;
+      text-align: left;
+      padding: 13px 15px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .article-body .article-table td {
+      padding: 13px 15px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .article-body .article-table tbody tr:nth-child(even) {
+      background: #fafaff;
+    }
+
+    .article-body .article-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
     }
     .article-top { max-width: 900px; margin: auto; padding: 48px 58px 30px; }
     .eyebrow {

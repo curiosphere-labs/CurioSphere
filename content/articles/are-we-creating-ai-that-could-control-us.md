@@ -1,4 +1,3 @@
-
 ---
 title: "Are We Creating the Technology That Could Eventually Control Us?"
 description: "From I, Robot to The Terminator, humanity has imagined machines turning against their creators. But as artificial intelligence becomes more autonomous, are these fears still science fiction? Explore the real risks, scientific warnings and future of AI safety."

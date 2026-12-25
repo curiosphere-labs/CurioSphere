@@ -19,6 +19,27 @@
     "url": "articles/a-safer-digital-childhood.html"
   },
   {
+    "title": "Are We Creating the Technology That Could Eventually Control Us?",
+    "description": "From I, Robot to The Terminator, humanity has imagined machines turning against their creators. But as artificial intelligence becomes more autonomous, are these fears still science fiction? Explore the real risks, scientific warnings and future of AI safety.",
+    "category": "AI & Technology",
+    "subcategory": "AI Safety & Ethics",
+    "author": "CurioSphere Editorial Team",
+    "date": "2026-12-25",
+    "featured": true,
+    "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1600&auto=format&fit=crop&q=85",
+    "tags": [
+      "Artificial Intelligence",
+      "AI Safety",
+      "AI Ethics",
+      "AI Takeover",
+      "Future of Humanity",
+      "Machine Learning",
+      "Technology",
+      "AI Agents"
+    ],
+    "url": "articles/are-we-creating-ai-that-could-control-us.html"
+  },
+  {
     "title": "Direct Selling Explained: Its Evolution, Business Models, and the Amway Story",
     "description": "Explore the history of direct selling, its evolution, Amway's business model, Indian regulations, and key global developments.",
     "category": "Business",

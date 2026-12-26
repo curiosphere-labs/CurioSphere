@@ -129,10 +129,9 @@ def format_inline(text):
     # Inline code
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
 
-    # Images: support both external URLs and local relative paths.
-    # Example local path: ../assets/images/india-living-heritage/indian-handloom.jpeg
+    # Images: ![alt text](https://...)
     text = re.sub(
-        r'!\[([^\]]*)\]\(([^)\s]+)\)',
+        r'!\[([^\]]*)\]\((https?://[^\s)]+)\)',
         lambda m: (
             '<figure class="inline-figure">'
             '<img src="' + escape_attr(m.group(2)) +
@@ -161,9 +160,8 @@ def format_inline(text):
     return text
 
 
-
 def markdown_to_html(markdown_text):
-    """Render supported Markdown into safe, styled HTML, including tables."""
+    """Render supported Markdown into safe, styled HTML."""
     rendered = []
     paragraph = []
     list_type = None
@@ -190,102 +188,13 @@ def markdown_to_html(markdown_text):
             )
             quote_lines.clear()
 
-    def is_table_separator(line):
-        """Recognise Markdown table separator rows."""
-        cells = line.strip().strip("|").split("|")
-        if len(cells) < 2:
-            return False
-
-        return all(
-            re.fullmatch(r"\s*:?-{3,}:?\s*", cell) is not None
-            for cell in cells
-        )
-
-    def split_table_row(line):
-        """Split a Markdown table row into individual cells."""
-        return [
-            cell.strip()
-            for cell in line.strip().strip("|").split("|")
-        ]
-
-    lines = markdown_text.splitlines()
-    i = 0
-
-    while i < len(lines):
-        line = lines[i].strip()
+    for original_line in markdown_text.splitlines():
+        line = original_line.strip()
 
         if not line:
             flush_paragraph()
             flush_list()
             flush_quote()
-            i += 1
-            continue
-
-        # Markdown tables: header row followed by separator row.
-        if (
-            "|" in line
-            and i + 1 < len(lines)
-            and is_table_separator(lines[i + 1].strip())
-        ):
-            flush_paragraph()
-            flush_list()
-            flush_quote()
-
-            headers = split_table_row(line)
-            i += 2
-
-            rows = []
-            while i < len(lines):
-                row_line = lines[i].strip()
-
-                if not row_line or "|" not in row_line:
-                    break
-
-                cells = split_table_row(row_line)
-                rows.append(cells)
-                i += 1
-
-            table_html = [
-                '<div class="table-wrap">',
-                '<table class="article-table">',
-                '<thead><tr>'
-            ]
-
-            for header in headers:
-                table_html.append(
-                    '<th scope="col">' +
-                    format_inline(header) +
-                    '</th>'
-                )
-
-            table_html.append('</tr></thead>')
-
-            if rows:
-                table_html.append('<tbody>')
-
-                for row in rows:
-                    table_html.append('<tr>')
-
-                    for column_index in range(len(headers)):
-                        cell = (
-                            row[column_index]
-                            if column_index < len(row)
-                            else ""
-                        )
-                        table_html.append(
-                            '<td>' + format_inline(cell) + '</td>'
-                        )
-
-                    table_html.append('</tr>')
-
-                table_html.append('</tbody>')
-
-            table_html.extend([
-                '</table>',
-                '</div>'
-            ])
-
-            rendered.append("".join(table_html))
             continue
 
         # Headings. IDs are added later from the visible heading text.
@@ -294,16 +203,12 @@ def markdown_to_html(markdown_text):
             flush_paragraph()
             flush_list()
             flush_quote()
-
             level = len(heading.group(1))
             title = heading.group(2).strip()
-
             rendered.append(
                 f'<h{level} data-toc-title="{escape_attr(title)}">'
                 f'{format_inline(title)}</h{level}>'
             )
-
-            i += 1
             continue
 
         # Blockquotes
@@ -311,7 +216,6 @@ def markdown_to_html(markdown_text):
             flush_paragraph()
             flush_list()
             quote_lines.append(line[1:].strip())
-            i += 1
             continue
         else:
             flush_quote()
@@ -321,7 +225,6 @@ def markdown_to_html(markdown_text):
             flush_paragraph()
             flush_list()
             rendered.append("<hr>")
-            i += 1
             continue
 
         # Unordered and ordered lists
@@ -330,28 +233,21 @@ def markdown_to_html(markdown_text):
 
         if bullet or ordered:
             flush_paragraph()
-
             desired = "ul" if bullet else "ol"
-
             if list_type != desired:
                 flush_list()
                 rendered.append(f"<{desired}>")
                 list_type = desired
-
             item = (bullet or ordered).group(1)
             rendered.append(f"<li>{format_inline(item)}</li>")
-
-            i += 1
             continue
 
         flush_list()
         paragraph.append(line)
-        i += 1
 
     flush_paragraph()
     flush_list()
     flush_quote()
-
     return "\n".join(rendered)
 
 
@@ -405,12 +301,7 @@ def make_page(article, body):
     subcategory_raw = str(article.get("subcategory", ""))
     author_raw = str(article.get("author", "CurioSphere Editorial Team"))
     published_raw = str(article.get("date", date.today().isoformat()))
-    image_source = safe_url(article.get("image", ""))
-    image = image_source
-    # Article HTML lives in /articles/, so prefix local site-root assets with ../
-    # Frontmatter should use assets/... so the homepage index can use the same path.
-    if image and not image.startswith(("https://", "http://", "/", "../")):
-        image = "../" + image.lstrip("./")
+    image = safe_url(article.get("image", ""))
     image_caption = str(article.get("image_caption", ""))
     image_credit = str(article.get("image_credit", ""))
     source_url = safe_url(article.get("source_url", ""))
@@ -542,9 +433,9 @@ def make_page(article, body):
       border-bottom: 1px solid rgba(255,255,255,.1);
     }}
     .header-inner {{
-      max-width: 1180px;
+      max-width: 1360px;
       margin: auto;
-      padding: 17px 26px;
+      padding: 17px 30px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -570,7 +461,7 @@ def make_page(article, body):
       white-space: nowrap;
     }}
     .back-link:hover {{ color: #fff; background: rgba(255,255,255,.1); }}
-    .page-wrap {{ max-width: 1180px; margin: 0 auto; padding: 30px 24px 64px; }}
+    .page-wrap {{ max-width: 1400px; margin: 0 auto; padding: 30px 28px 64px; }}
     .breadcrumbs {{
       color: var(--muted);
       font-size: .85rem;
@@ -584,52 +475,8 @@ def make_page(article, body):
       border-radius: 24px;
       overflow: hidden;
       box-shadow: var(--shadow);
-      
-    /* Responsive Markdown table styling */
-    .article-body .table-wrap {{
-      width: 100%;
-      overflow-x: auto;
-      margin: 1.8em 0;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
-      -webkit-overflow-scrolling: touch;
     }}
-
-    .article-body .article-table {{
-      width: 100%;
-      min-width: 540px;
-      border-collapse: collapse;
-      font-size: .92rem;
-      line-height: 1.6;
-    }}
-
-    .article-body .article-table th {{
-      background: #f0eeff;
-      color: var(--navy);
-      font-weight: 800;
-      text-align: left;
-      padding: 13px 15px;
-      border-bottom: 2px solid var(--line);
-    }}
-
-    .article-body .article-table td {{
-      padding: 13px 15px;
-      text-align: left;
-      vertical-align: top;
-      border-bottom: 1px solid var(--line);
-    }}
-
-    .article-body .article-table tbody tr:nth-child(even) {{
-      background: #fafaff;
-    }}
-
-    .article-body .article-table tbody tr:last-child td {{
-      border-bottom: 0;
-    }}
-
-    }}
-    .article-top {{ max-width: 900px; margin: auto; padding: 48px 58px 30px; }}
+    .article-top {{ max-width: 1120px; margin: auto; padding: 48px 64px 30px; }}
     .eyebrow {{
       display: inline-flex;
       align-items: center;
@@ -685,21 +532,21 @@ def make_page(article, body):
       object-fit: cover;
     }}
     .hero-figure figcaption {{
-      max-width: 900px;
+      max-width: 1120px;
       margin: auto;
-      padding: 10px 24px 14px;
+      padding: 10px 30px 14px;
       color: var(--muted);
       font-size: .8rem;
     }}
     .article-layout {{
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 245px;
-      gap: 46px;
-      max-width: 1000px;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      gap: 54px;
+      max-width: 1300px;
       margin: auto;
-      padding: 42px 34px 56px;
+      padding: 48px 48px 64px;
     }}
-    .article-body {{ min-width: 0; font-size: 1.075rem; line-height: 1.9; }}
+    .article-body {{ min-width: 0; max-width: 920px; font-size: 1.075rem; line-height: 1.9; }}
     .article-body > p:first-child {{
       font-size: 1.18rem;
       color: #39425c;
@@ -839,9 +686,9 @@ def make_page(article, body):
     }}
     .site-footer strong {{ color: var(--navy); }}
     @media (max-width: 850px) {{
-      .article-layout {{ grid-template-columns: 1fr; gap: 24px; padding: 30px 28px 42px; }}
+      .article-layout {{ grid-template-columns: 1fr; gap: 24px; padding: 34px 38px 46px; }}
       .toc {{ position: static; grid-row: 1; }}
-      .article-top {{ padding: 38px 32px 25px; }}
+      .article-top {{ padding: 38px 38px 25px; }}
       .article-bottom {{ padding: 22px 32px; }}
     }}
     @media (max-width: 560px) {{
@@ -997,11 +844,7 @@ def main():
             "author": str(article.get("author", "CurioSphere Editorial Team")),
             "date": article_date,
             "featured": as_bool(article.get("featured", False)),
-            "image": (
-                safe_url(article.get("image", "")).removeprefix("../")
-                if safe_url(article.get("image", "")).startswith("../")
-                else safe_url(article.get("image", ""))
-            ),
+            "image": safe_url(article.get("image", "")),
             "tags": tags,
             "url": f"articles/{slug}.html"
         }
@@ -1037,4 +880,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

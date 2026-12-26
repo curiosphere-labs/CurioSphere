@@ -74,10 +74,9 @@ This separation would lead to two different but equally significant chapters of 
 
 ## 3. The Battle of Chamkaur: The sacrifice of the elder Sahibzade
 
-<figure>
-<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Fatehgarh_Sahib.jpg" alt="Gurdwara Fatehgarh Sahib, Punjab, India" />
-<figcaption>Gurdwara Fatehgarh Sahib. The younger Sahibzade are remembered at this historic site. Photograph: Wikimedia Commons.</figcaption>
-</figure>
+![Gurdwara Katalgarh Sahib at Chamkaur Sahib, associated with the martyrdom of the elder Sahibzade.](https://commons.wikimedia.org/wiki/Special:FilePath/Chamkaur%20Sahib.jpg)
+
+*Gurdwara Katalgarh Sahib, Chamkaur Sahib. Photograph by Nahannip, Wikimedia Commons, CC BY-SA 4.0.*
 
 After leaving Anandpur Sahib, Guru Gobind Singh Ji and a small group of Sikhs reached Chamkaur Sahib.
 
@@ -250,27 +249,31 @@ On this Veer Baal Diwas, let us remember the Sahibzade with respect and ensure t
 ## References and further reading
 
 1. **Press Information Bureau, Government of India** – Announcement of 26 December as Veer Baal Diwas (9 January 2022):  
-   https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1788730
+   [PIB announcement (9 January 2022)](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1788730)
 
 2. **Ministry of Home Affairs, Government of India** – Government announcement on Veer Baal Diwas:  
-   https://www.mha.gov.in/files/press_release_document/VeerBaalDiwas_10012022.pdf
+   [Ministry of Home Affairs announcement](https://www.mha.gov.in/files/press_release_document/VeerBaalDiwas_10012022.pdf)
 
 3. **Press Information Bureau, Government of India** – Veer Baal Diwas backgrounder (26 December 2025):  
-   https://www.pib.gov.in/PressReleasePage.aspx?PRID=2208848
+   [PIB Veer Baal Diwas backgrounder (26 December 2025)](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2208848)
 
 4. **The Indian Express** – Explained: The valour of the Chhote Sahibzaade and the historical significance of December 26:  
-   https://indianexpress.com/article/explained/explained-chhote-sahibzaade-and-pm-political-outreach-punjab-7716646/
+   [The Indian Express: Historical significance of December 26](https://indianexpress.com/article/explained/explained-chhote-sahibzaade-and-pm-political-outreach-punjab-7716646/)
 
 5. **The Indian Express** – Veer Baal Diwas: Recalling the sacrifice of Guru Gobind Singh's sons:  
-   https://indianexpress.com/article/explained/explained-culture/veer-bal-diwas-guru-gobind-singh-sons-killing-history-9083107/
+   [The Indian Express: Recalling the sacrifice of Guru Gobind Singh's sons](https://indianexpress.com/article/explained/explained-culture/veer-bal-diwas-guru-gobind-singh-sons-killing-history-9083107/)
 
 6. **Encyclopaedia of Sikhism**, Punjabi University, Patiala – Historical entries on Guru Gobind Singh Ji, Mata Gujri Ji and the Sahibzade, discussed in the Indian Express historical explanation above.
 
-### Image credit
+### Image credits
 
-The photograph of Gurdwara Fatehgarh Sahib is available through Wikimedia Commons. Please retain attribution to Sarah Welch and the Creative Commons Attribution-ShareAlike 4.0 licence if using or adapting the photograph:
+**Featured image:** Gurdwara Fatehgarh Sahib. Photograph by Sarah Welch, Wikimedia Commons, CC BY-SA 4.0.
 
-https://commons.wikimedia.org/wiki/File:A_view_of_Fatehgarh_Sahib_Gurudwara,_martyrdom_of_Fateh_and_Zorawar_Singh,_Punjab_India.jpg
+[View the original Fatehgarh Sahib photograph](https://commons.wikimedia.org/wiki/File:A_view_of_Fatehgarh_Sahib_Gurudwara,_martyrdom_of_Fateh_and_Zorawar_Singh,_Punjab_India.jpg)
+
+**Chamkaur section image:** Gurdwara Katalgarh Sahib, Chamkaur Sahib. Photograph by Nahannip, Wikimedia Commons, CC BY-SA 4.0.
+
+[View the original Chamkaur Sahib photograph](https://commons.wikimedia.org/wiki/File:Chamkaur_Sahib.jpg)
 
 ---
 

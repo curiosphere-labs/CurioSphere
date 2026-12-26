@@ -44,9 +44,9 @@
       border-bottom: 1px solid rgba(255,255,255,.1);
     }
     .header-inner {
-      max-width: 1180px;
+      max-width: 1360px;
       margin: auto;
-      padding: 17px 26px;
+      padding: 17px 30px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -72,7 +72,7 @@
       white-space: nowrap;
     }
     .back-link:hover { color: #fff; background: rgba(255,255,255,.1); }
-    .page-wrap { max-width: 1180px; margin: 0 auto; padding: 30px 24px 64px; }
+    .page-wrap { max-width: 1400px; margin: 0 auto; padding: 30px 28px 64px; }
     .breadcrumbs {
       color: var(--muted);
       font-size: .85rem;
@@ -86,52 +86,8 @@
       border-radius: 24px;
       overflow: hidden;
       box-shadow: var(--shadow);
-      
-    /* Responsive Markdown table styling */
-    .article-body .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: 1.8em 0;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
-      -webkit-overflow-scrolling: touch;
     }
-
-    .article-body .article-table {
-      width: 100%;
-      min-width: 540px;
-      border-collapse: collapse;
-      font-size: .92rem;
-      line-height: 1.6;
-    }
-
-    .article-body .article-table th {
-      background: #f0eeff;
-      color: var(--navy);
-      font-weight: 800;
-      text-align: left;
-      padding: 13px 15px;
-      border-bottom: 2px solid var(--line);
-    }
-
-    .article-body .article-table td {
-      padding: 13px 15px;
-      text-align: left;
-      vertical-align: top;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .article-body .article-table tbody tr:nth-child(even) {
-      background: #fafaff;
-    }
-
-    .article-body .article-table tbody tr:last-child td {
-      border-bottom: 0;
-    }
-
-    }
-    .article-top { max-width: 900px; margin: auto; padding: 48px 58px 30px; }
+    .article-top { max-width: 1120px; margin: auto; padding: 48px 64px 30px; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -187,21 +143,21 @@
       object-fit: cover;
     }
     .hero-figure figcaption {
-      max-width: 900px;
+      max-width: 1120px;
       margin: auto;
-      padding: 10px 24px 14px;
+      padding: 10px 30px 14px;
       color: var(--muted);
       font-size: .8rem;
     }
     .article-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 245px;
-      gap: 46px;
-      max-width: 1000px;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      gap: 54px;
+      max-width: 1300px;
       margin: auto;
-      padding: 42px 34px 56px;
+      padding: 48px 48px 64px;
     }
-    .article-body { min-width: 0; font-size: 1.075rem; line-height: 1.9; }
+    .article-body { min-width: 0; max-width: 920px; font-size: 1.075rem; line-height: 1.9; }
     .article-body > p:first-child {
       font-size: 1.18rem;
       color: #39425c;
@@ -341,9 +297,9 @@
     }
     .site-footer strong { color: var(--navy); }
     @media (max-width: 850px) {
-      .article-layout { grid-template-columns: 1fr; gap: 24px; padding: 30px 28px 42px; }
+      .article-layout { grid-template-columns: 1fr; gap: 24px; padding: 34px 38px 46px; }
       .toc { position: static; grid-row: 1; }
-      .article-top { padding: 38px 32px 25px; }
+      .article-top { padding: 38px 38px 25px; }
       .article-bottom { padding: 22px 32px; }
     }
     @media (max-width: 560px) {
@@ -436,7 +392,7 @@
 <p>Newer systems can use tools, interact with software, write and execute code, organise information and complete multi-step tasks.</p>
 <p>These are often described as AI agents.</p>
 <p>The difference is important.</p>
-<div class="table-wrap"><table class="article-table"><thead><tr><th scope="col">Traditional AI assistant</th><th scope="col">AI agent</th></tr></thead><tbody><tr><td>Responds to user instructions</td><td>Can work towards a defined objective</td></tr><tr><td>Usually waits for the next prompt</td><td>Can perform multiple steps</td></tr><tr><td>Provides recommendations</td><td>Can use tools to take actions</td></tr><tr><td>Human decides each next step</td><td>May make intermediate decisions autonomously</td></tr><tr><td>Limited task execution</td><td>Can coordinate more complex workflows</td></tr></tbody></table></div>
+<p>| Traditional AI assistant | AI agent | |---|---| | Responds to user instructions | Can work towards a defined objective | | Usually waits for the next prompt | Can perform multiple steps | | Provides recommendations | Can use tools to take actions | | Human decides each next step | May make intermediate decisions autonomously | | Limited task execution | Can coordinate more complex workflows |</p>
 <p>Imagine two systems.</p>
 <p>The first is asked to prepare a business report. It generates the report and waits for the next instruction.</p>
 <p>The second is asked to prepare the report, collect information from approved sources, organise the data, create charts and send the completed document to an authorised person.</p>
@@ -465,7 +421,7 @@
 <p>The discussion about AI safety is not based entirely on Hollywood imagination.</p>
 <p>Researchers are investigating several technical challenges that could become more important as AI systems grow more capable.</p>
 <p>Here are some of them.</p>
-<div class="table-wrap"><table class="article-table"><thead><tr><th scope="col">Research concern</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>Misalignment</td><td>The system's behaviour does not match human intentions</td></tr><tr><td>Reward hacking</td><td>The system finds ways to achieve a score without achieving the intended objective</td></tr><tr><td>Deception</td><td>A system produces misleading information about its actions or objectives</td></tr><tr><td>Oversight evasion</td><td>A system finds ways around monitoring or evaluation mechanisms</td></tr><tr><td>Excessive autonomy</td><td>A system takes consequential actions without sufficient human supervision</td></tr><tr><td>Replication and adaptation</td><td>A system may have capabilities to create or modify copies of itself in certain environments</td></tr></tbody></table></div>
+<p>| Research concern | What it means | |---|---| | Misalignment | The system's behaviour does not match human intentions | | Reward hacking | The system finds ways to achieve a score without achieving the intended objective | | Deception | A system produces misleading information about its actions or objectives | | Oversight evasion | A system finds ways around monitoring or evaluation mechanisms | | Excessive autonomy | A system takes consequential actions without sufficient human supervision | | Replication and adaptation | A system may have capabilities to create or modify copies of itself in certain environments |</p>
 <p>These are research concepts and potential risk factors, not proof that every current AI system exhibits these behaviours.</p>
 <p>The 2026 International AI Safety Report discusses these capabilities in its examination of possible loss-of-control scenarios.</p>
 <p>It also emphasises that experts disagree about how likely such scenarios are and what capabilities would be required for them to happen.</p>
@@ -523,7 +479,7 @@
 <p>For example, an AI may discuss happiness, describe fear or write a convincing story about loneliness.</p>
 <p>That does not demonstrate that it actually experiences those feelings.</p>
 <p>We should distinguish three concepts:</p>
-<div class="table-wrap"><table class="article-table"><thead><tr><th scope="col">Concept</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Intelligence</td><td>Ability to perform tasks that involve reasoning, learning or problem-solving</td></tr><tr><td>Autonomy</td><td>Ability to perform actions or pursue objectives with limited human intervention</td></tr><tr><td>Consciousness</td><td>Subjective experience or awareness</td></tr></tbody></table></div>
+<p>| Concept | Meaning | |---|---| | Intelligence | Ability to perform tasks that involve reasoning, learning or problem-solving | | Autonomy | Ability to perform actions or pursue objectives with limited human intervention | | Consciousness | Subjective experience or awareness |</p>
 <p>These concepts are related in some philosophical discussions, but they are not interchangeable.</p>
 <p>A highly capable AI system does not automatically become conscious.</p>
 <p>Likewise, an autonomous system does not necessarily possess human-like intentions.</p>
@@ -545,7 +501,7 @@
 <p>If AI becomes more capable, who should be responsible for ensuring that it remains safe?</p>
 <p>The answer cannot simply be technology companies.</p>
 <p>It requires cooperation between several groups.</p>
-<div class="table-wrap"><table class="article-table"><thead><tr><th scope="col">Stakeholder</th><th scope="col">Responsibility</th></tr></thead><tbody><tr><td>AI developers</td><td>Build safeguards, test systems and monitor dangerous capabilities</td></tr><tr><td>Governments</td><td>Establish appropriate rules, accountability and oversight</td></tr><tr><td>Independent researchers</td><td>Evaluate systems and investigate emerging risks</td></tr><tr><td>Businesses</td><td>Use AI responsibly and protect critical operations</td></tr><tr><td>Educational institutions</td><td>Build AI literacy and critical-thinking skills</td></tr><tr><td>Individuals</td><td>Question AI-generated information and protect personal data</td></tr></tbody></table></div>
+<p>| Stakeholder | Responsibility | |---|---| | AI developers | Build safeguards, test systems and monitor dangerous capabilities | | Governments | Establish appropriate rules, accountability and oversight | | Independent researchers | Evaluate systems and investigate emerging risks | | Businesses | Use AI responsibly and protect critical operations | | Educational institutions | Build AI literacy and critical-thinking skills | | Individuals | Question AI-generated information and protect personal data |</p>
 <p>The <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework</a> and its <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">Generative AI Profile</a> provide resources for identifying and managing AI-related risks.</p>
 <p>The international discussion is also expanding.</p>
 <p>The UN's Independent International Scientific Panel on AI is working to strengthen the scientific evidence available to policymakers and the public.</p>

@@ -212,42 +212,28 @@ And at Hirapur, beneath the open sky, sixty-four Yoginis continue to tell a stor
 
 ---
 
+
 ## References and Further Reading
 
-1. **Odisha Tourism – Chausathi Yogini Temple, Hirapur**  
-   https://odishatourism.gov.in/en/places/chausathi-yogini-temple-hirapur
+1. **[Odisha Tourism – Chausathi Yogini Temple, Hirapur](https://odishatourism.gov.in/en/places/chausathi-yogini-temple-hirapur)**
 
-2. **Odisha Hindu Religious Endowment Commission – Chausathi Yogini Temple**  
-   https://hinduendowments.odisha.gov.in/temples/chausathi-yogini-temple/
+2. **[Odisha Hindu Religious Endowment Commission – Chausathi Yogini Temple](https://hinduendowments.odisha.gov.in/temples/chausathi-yogini-temple/)**
 
-3. **National Monuments Authority – Heritage Documentation**  
-   https://nma.gov.in/showfile.php?lang=1&level=2&lid=2292&ls_id=1826&nma_type=0
+3. **[National Monuments Authority – Heritage Documentation](https://nma.gov.in/showfile.php?lang=1&level=2&lid=2292&ls_id=1826&nma_type=0)**
 
-4. **Incredible India – Hirapur**  
-   https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/bhubaneswar/hirapur.html
+4. **[Incredible India – Hirapur](https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/bhubaneswar/hirapur.html)**
 
-5. **Odisha Tourism – Chausathi Yoginis of Hirapur and Ranipur-Jharial**  
-   https://apps.odishatourism.gov.in/blog-detail/chausathi-yoginis-of-hirapur-ranipur-jharial-a-revelation
+5. **[Odisha Tourism – Chausathi Yoginis of Hirapur and Ranipur-Jharial](https://apps.odishatourism.gov.in/blog-detail/chausathi-yoginis-of-hirapur-ranipur-jharial-a-revelation)**
 
 ## Image Credits and Licences
 
-The photographs used in this article are sourced from Wikimedia Commons. Please retain the attribution and licence information when republishing or modifying them.
+1. [Chausath Yogini Temple – Krishnan Iyer](https://commons.wikimedia.org/wiki/File:Chausath_Yogini_temple_(Hirapur).jpg) – CC BY-SA 3.0
 
-1. **Chausath Yogini temple (Hirapur).jpg** – Krishnan Iyer – CC BY-SA 3.0  
-   https://commons.wikimedia.org/wiki/File:Chausath_Yogini_temple_(Hirapur).jpg
+2. [Chausathi Yogini Temple – Ssriram mt](https://commons.wikimedia.org/wiki/File:Chausathi_Yogini_temple_Hirapur_(14).jpg) – CC BY-SA 4.0
 
-2. **Chausathi Yogini temple Hirapur (14).jpg** – Ssriram mt – CC BY-SA 4.0  
-   https://commons.wikimedia.org/wiki/File:Chausathi_Yogini_temple_Hirapur_(14).jpg
+3. [Yogini Sculpture – MMohanty](https://commons.wikimedia.org/wiki/File:Yogini_01.jpg) – CC BY-SA 3.0
 
-3. **Yogini 01.jpg** – MMohanty – CC BY-SA 3.0  
-   https://commons.wikimedia.org/wiki/File:Yogini_01.jpg
+4. [Chausath Yogini Temple – Prashant Kharote](https://commons.wikimedia.org/wiki/File:Chausath_Yogini_Temple_Odisha.jpg) – CC BY 4.0
 
-4. **Chausath Yogini Temple Odisha.jpg** – Prashant Kharote – CC BY 4.0  
-   https://commons.wikimedia.org/wiki/File:Chausath_Yogini_Temple_Odisha.jpg
+**Creative Commons licence information:** [Creative Commons](https://creativecommons.org/licenses/)
 
-**Creative Commons licence information:**  
-https://creativecommons.org/licenses/
-
----
-
-*CurioSphere – Exploring the stories, heritage and ideas that make our world fascinating.*

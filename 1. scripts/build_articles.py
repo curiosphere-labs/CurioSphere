@@ -586,81 +586,78 @@ def make_page(article, body):
     
 
 /* Dedicated SurakshaSetu promotional card */
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) {{
-  position: relative;
-  margin: 3em 0;
-  padding: 32px 30px;
-  background: linear-gradient(135deg, #10142b 0%, #29234f 65%, #315c65 100%);
-  border: 1px solid rgba(255,255,255,.12);
-  border-left: 6px solid #36c6b3;
-  border-radius: 18px;
-  color: #ffffff;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.75;
-  box-shadow: 0 16px 38px rgba(16,20,43,.18);
-}}
-
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) p {{
-  margin: 0 0 13px;
-  color: #e7e9f5;
-}}
-
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) p:first-child {{
-  color: #55dfca;
-  font-size: .76rem;
-  font-weight: 850;
-  letter-spacing: .13em;
-}}
-
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) p:nth-child(2) {{
-  color: #ffffff;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
-}}
-
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) strong {{
-  color: #ffffff;
-}}
-
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) a {{
-  display: inline-block;
-  margin-top: 8px;
-  padding: 12px 20px;
-  border-radius: 9px;
-  background: #36c6b3;
-  color: #10142b;
-  font-size: .95rem;
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform .2s ease, background .2s ease;
-}}
-
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) a:hover {{
-  background: #65e5d3;
-  color: #10142b;
-  transform: translateY(-2px);
-}}
-
-@media (max-width: 560px) {{
-  .article-body blockquote:has(a[href*="suraksha-setu.html"]) {{
-    padding: 24px 20px;
-  }}
-
-  .article-body blockquote:has(a[href*="suraksha-setu.html"]) p:nth-child(2) {{
-    font-size: 1.7rem;
-  }}
-}}
-
-    padding: 24px 20px;
-  }
-
-  .article-body blockquote:has(a[href*="suraksha-setu.html"]) p:nth-child(2) {
-    font-size: 1.7rem;
-  }
-}
+    .article-body blockquote:has(a[href*="suraksha-setu.html"]) {{
+      position: relative;
+      margin: 3em 0;
+      padding: 32px 30px;
+      background: linear-gradient(135deg, #10142b 0%, #29234f 65%, #315c65 100%);
+      border: 1px solid rgba(255,255,255,.12);
+      border-left: 6px solid #36c6b3;
+      border-radius: 18px;
+      color: #ffffff;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      box-shadow: 0 16px 38px rgba(16,20,43,.18);
+    }}
+    .article-body blockquote:has(a[href*="suraksha-setu.html"]) p {{
+      margin: 0 0 13px;
+      color: #e7e9f5;
+    }}
+    .article-body blockquote:has(a[href*="suraksha-setu.html"]) p:first-child {{
+      color: #55dfca;
+      font-size: .76rem;
+      font-weight: 850;
+      letter-spacing: .13em;
+    }}
+    .article-body blockquote:has(a[href*="suraksha-setu.html"]) p:nth-child(2) {{
+      color: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }}
+    .article-body blockquote:has(a[href*="suraksha-setu.html"]) strong {{
+      color: #ffffff;
+    }}
+    .article-body blockquote:has(a[href*="suraksha-setu.html"]) strong:first-of-type {{
+      display: block;
+      color: #55dfca;
+      font-size: .76rem;
+      letter-spacing: .13em;
+    }}
+    .article-body blockquote:has(a[href*="suraksha-setu.html"]) strong:nth-of-type(2) {{
+      display: block;
+      margin: 10px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      line-height: 1.2;
+    }}
+    .article-body blockquote:has(a[href*="suraksha-setu.html"]) a {{
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 20px;
+      border-radius: 9px;
+      background: #36c6b3;
+      color: #10142b;
+      font-size: .95rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }}
+    .article-body blockquote:has(a[href*="suraksha-setu.html"]) a:hover {{
+      background: #65e5d3;
+      color: #10142b;
+      transform: translateY(-2px);
+    }}
+    @media (max-width: 560px) {{
+      .article-body blockquote:has(a[href*="suraksha-setu.html"]) {{
+        padding: 24px 20px;
+      }}
+      .article-body blockquote:has(a[href*="suraksha-setu.html"]) strong:nth-of-type(2) {{
+        font-size: 1.7rem;
+      }}
+    }}
 
     .article-body hr {{ border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }}
     .article-body code {{

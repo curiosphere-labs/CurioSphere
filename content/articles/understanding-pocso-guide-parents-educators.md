@@ -420,15 +420,23 @@ For individuals and educational institutions looking to explore structured POCSO
 
 Whether you are a parent seeking to understand child protection better, an educator who wants to strengthen awareness, or a school representative exploring learning resources for your institution, informed learning can be a valuable part of building a safer environment.
 
+
 ### Explore SurakshaSetu
 
-**Learn more about the POCSO awareness programmes and available learning options:**
+> **GO BEYOND AWARENESS. BUILD UNDERSTANDING.**
+>
+> ## Explore SurakshaSetu
+>
+> Learn more about the POCSO and POSH awareness programmes and available learning options.
+>
+> **For parents, educators and institutions**
+>
+> Explore the available programmes, review the course information and identify the learning option that is appropriate for your requirements.
+>
+> [Visit SurakshaSetu – Explore the Programmes ↗](https://curiosphere-labs.github.io/DhiQuest/suraksha-setu.html)
+>
+> *Awareness should not end with reading an article. Let it encourage responsible conversations, informed decisions and meaningful action.*
 
-[Visit SurakshaSetu – POCSO & POSH Awareness](https://curiosphere-labs.github.io/DhiQuest/suraksha-setu.html)
-
-*Explore the available programmes, review the course information and choose the learning option that is appropriate for your requirements.*
-
-Awareness should not end with reading an article. It should encourage responsible conversations, informed decisions and meaningful action.
 
 ---
 

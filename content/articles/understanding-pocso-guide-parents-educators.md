@@ -1,7 +1,7 @@
 ---
 title: "Every Child Deserves to Feel Safe: A Parent's and Educator's Guide to Understanding POCSO"
 description: "A thoughtful, practical guide for parents and educators to understand India's POCSO Act, children's safety, responsible responses to disclosures, reporting duties and the importance of safer schools."
-category: "Education & Awareness"
+category: "Education & Learning"
 subcategory: "Child Safety & Protection"
 author: "CurioSphere Editorial Team"
 date: "2026-12-29"

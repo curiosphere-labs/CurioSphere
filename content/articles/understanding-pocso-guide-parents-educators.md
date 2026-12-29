@@ -6,7 +6,7 @@ subcategory: "Child Safety & Protection"
 author: "CurioSphere Editorial Team"
 date: "2026-12-29"
 featured: true
-status: "Draft"
+status: "Published"
 tags:
   - POCSO
   - Child Protection

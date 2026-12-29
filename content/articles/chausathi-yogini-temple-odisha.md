@@ -1,5 +1,6 @@
 ---
 title: "Chausathi Yogini Temple: Discovering Odisha’s Mysterious Circle of the Divine Feminine"
+description: "Discover the Chausathi Yogini Temple at Hirapur, Odisha — an extraordinary open-air circular shrine celebrated for its ancient Yogini sculptures, Tantric heritage and remarkable architecture."
 category: "India & Culture"
 subcategory: "History & Heritage"
 author: "CurioSphere Editorial Team"

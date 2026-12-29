@@ -584,8 +584,9 @@ def make_page(article, body):
     }}
     .article-body blockquote p {{ margin: 0; }}
     
+
 /* Dedicated SurakshaSetu promotional card */
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) {
+.article-body blockquote:has(a[href*="suraksha-setu.html"]) {{
   position: relative;
   margin: 3em 0;
   padding: 32px 30px;
@@ -598,33 +599,33 @@ def make_page(article, body):
   font-size: 1rem;
   line-height: 1.75;
   box-shadow: 0 16px 38px rgba(16,20,43,.18);
-}
+}}
 
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) p {
+.article-body blockquote:has(a[href*="suraksha-setu.html"]) p {{
   margin: 0 0 13px;
   color: #e7e9f5;
-}
+}}
 
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) p:first-child {
+.article-body blockquote:has(a[href*="suraksha-setu.html"]) p:first-child {{
   color: #55dfca;
   font-size: .76rem;
   font-weight: 850;
   letter-spacing: .13em;
-}
+}}
 
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) p:nth-child(2) {
+.article-body blockquote:has(a[href*="suraksha-setu.html"]) p:nth-child(2) {{
   color: #ffffff;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;
-}
+}}
 
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) strong {
+.article-body blockquote:has(a[href*="suraksha-setu.html"]) strong {{
   color: #ffffff;
-}
+}}
 
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) a {
+.article-body blockquote:has(a[href*="suraksha-setu.html"]) a {{
   display: inline-block;
   margin-top: 8px;
   padding: 12px 20px;
@@ -635,16 +636,24 @@ def make_page(article, body):
   font-weight: 800;
   text-decoration: none;
   transition: transform .2s ease, background .2s ease;
-}
+}}
 
-.article-body blockquote:has(a[href*="suraksha-setu.html"]) a:hover {
+.article-body blockquote:has(a[href*="suraksha-setu.html"]) a:hover {{
   background: #65e5d3;
   color: #10142b;
   transform: translateY(-2px);
-}
+}}
 
-@media (max-width: 560px) {
-  .article-body blockquote:has(a[href*="suraksha-setu.html"]) {
+@media (max-width: 560px) {{
+  .article-body blockquote:has(a[href*="suraksha-setu.html"]) {{
+    padding: 24px 20px;
+  }}
+
+  .article-body blockquote:has(a[href*="suraksha-setu.html"]) p:nth-child(2) {{
+    font-size: 1.7rem;
+  }}
+}}
+
     padding: 24px 20px;
   }
 
